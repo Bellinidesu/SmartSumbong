@@ -22,7 +22,7 @@ FROM composer:2.11.1 AS composer
 # Apache's mod_php by any request, before the portal's code runs). The
 # floating 8.5 tag let a rebuild reuse an older cached image; a pinned tag
 # cannot, and Dependabot raises it with each new patch.
-FROM php:8.5.12-apache
+FROM php:8.5.13-apache
 
 # apt-get upgrade (4 Nov 2026): Debian's security fixes that are newer than the PHP base image.
 # No build tools in the running image (7 Nov 2026): the compilers and headers that building the zip extension needs (gcc, g++,
