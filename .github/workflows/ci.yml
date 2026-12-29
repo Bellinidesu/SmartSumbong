@@ -150,7 +150,7 @@ jobs:
         # and the check still reports success. A manual run always runs everything.
         run: |
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ -n "$(git diff --name-only HEAD^ HEAD -- mobile .github/workflows/ci.yml)" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; echo "No app changes; skipped." >> "$GITHUB_STEP_SUMMARY"; fi
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         if: steps.app.outputs.run == 'true'
         with:
           flutter-version: '3.47.7'
@@ -190,7 +190,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21' # maplibre_gl 0.27 compiles for Java 21
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         if: steps.app.outputs.run == 'true'
         with:
           flutter-version: '3.47.7'
